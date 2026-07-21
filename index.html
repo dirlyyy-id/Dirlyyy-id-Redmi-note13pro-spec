@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redmi Note 13 Pro 5G Showcase</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c20, #1a103c, #2b004f);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px 15px;
+        }
+
+        /* Header Username */
+        .username-header {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #000000;
+            background-color: #ffffff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #b3b3b3;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Card Container dengan Perspektif 3D */
+        .phone-card {
+            width: 320px;
+            max-width: 100%;
+            cursor: pointer;
+            perspective: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            background: #181433;
+            border: 2px solid #3b2a63;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+
+        .phone-card:hover .card-inner {
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Animasi saat Ditekan */
+        .phone-card.active .card-inner {
+            transform: scale(0.95) rotateY(10deg);
+            border-color: #a855f7;
+        }
+
+        .phone-img {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .click-hint {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #c084fc;
+            font-weight: 600;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.98); }
+        }
+
+        /* Container Spesifikasi (Hidden By Default) */
+        .specs-container {
+            width: 100%;
+            max-width: 500px;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px);
+        }
+
+        .specs-container.show {
+            max-height: 1000px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 20px;
+        }
+
+        .specs-box {
+            background: rgba(30, 27, 75, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #4c1d95;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .specs-box h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid #4c1d95;
+            padding-bottom: 8px;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .spec-item strong {
+            color: #c084fc;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .spec-item span {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nama di paling awal halaman (Warna Hitam dengan background putih kontras) -->
+    <div class="username-header">@dirlyyy_id</div>
+
+    <h1 class="title">Redmi Note 13 Pro 5G</h1>
+    <p class="subtitle">Klik gambar ponsel di bawah untuk melihat spesifikasi lengkap</p>
+
+    <!-- Card Gambar Hp -->
+    <div class="phone-card" onclick="toggleSpecs()">
+        <div class="card-inner">
+            <!-- Gambar diganti mengarah ke file lokal yang kamu upload ke GitHub -->
+            <img src="redmi-note-13-pro.jpg" alt="Redmi Note 13 Pro 5G" class="phone-img">
+            <p class="click-hint">👇 Klik ponsel ini!</p>
+        </div>
+    </div>
+
+    <!-- Spesifikasi yang Muncul Saat Ditekan -->
+    <div class="specs-container" id="specsBox">
+        <div class="specs-box">
+            <h3>Spesifikasi Utama</h3>
+            
+            <div class="spec-item">
+                <strong>⚡ Processor / Chipset</strong>
+                <span>Snapdragon® 7s Gen 2 (4nm, Octa-core hingga 2.4GHz)</span>
+            </div>
+
+            <div class="spec-item">
+                <strong>🎨 Pilihan Warna</strong>
+                <span>Midnight Black, Aurora Purple, Ocean Teal, Olive Green</span>
+            </div>
+
+            <div class="spec-item">
+                <strong>📱 Spesifikasi Layar</strong>
+                <span>6.67" AMOLED 1.5K (2712 x 1220), 120Hz, Peak Brightness 1800 nits, Corning® Gorilla® Glass Victus®</span>
+            </div>
+
+            <div class="spec-item">
+                <strong>📐 Ukuran Bodi & Berat</strong>
+                <span>161.15 mm x 74.24 mm x 7.98 mm | Berat: 187 gram</span>
+            </div>
+
+            <div class="spec-item">
+                <strong>📸 Spesifikasi Kamera</strong>
+                <span>Utama: 200 MP (OIS, f/1.65) + 8 MP Ultra-Wide + 2 MP Macro<br>Depan: 16 MP</span>
+            </div>
+
+            <div class="spec-item">
+                <strong>🤖 Sistem Operasi</strong>
+                <span>Xiaomi HyperOS 3 berbasis Android 16</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSpecs() {
+            const card = document.querySelector('.phone-card');
+            const specs = document.getElementById('specsBox');
+            
+            // Effect bouncing / tekan card
+            card.classList.add('active');
+            setTimeout(() => {
+                card.classList.remove('active');
+            }, 300);
+
+            // Toggle Tampilan Spesifikasi
+            specs.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
